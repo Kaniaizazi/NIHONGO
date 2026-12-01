@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEMBELAJARAN DAITO CLASS</title>
+  <style>
+    :root {
+      --bg-deep: #061426;
+      --bg-mid: #0b2447;
+      --bg-surface: #0f2c52;
+      --card-bg: #0c2342;
+      --card-back-bg: #102d54;
+      --primary: #38bdf8;
+      --primary-bright: #7dd3fc;
+      --primary-dark: #0284c7;
+      --accent-fish: #22d3ee;
+      --text: #e0f2fe;
+      --muted: #93c5fd;
+      --border: #1e4976;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.12), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 60%, #040e1c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Layar Pembuka Logo Ikan */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.18), transparent 50%),
+        linear-gradient(180deg, #040f1e 0%, #092142 60%, #041021 100%);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-box {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      background: rgba(12, 35, 66, 0.88);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .fish-logo-btn {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.25), rgba(7, 25, 48, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.25);
+      animation: swimFloat 2.6s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fish-logo-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.45);
+    }
+
+    @keyframes swimFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .splash-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: 0.8px;
+      color: var(--primary-bright);
+    }
+
+    .splash-sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn-enter {
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #22d3ee);
+      color: #041326;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(34, 211, 238, 0.3);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-enter:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Hiasan ikan biru latar belakang */
+    .bg-fish {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .bg-fish.fish-1 {
+      top: 8%;
+      left: -20px;
+      width: 160px;
+      transform: rotate(-8deg);
+    }
+
+    .bg-fish.fish-2 {
+      bottom: 8%;
+      right: -18px;
+      width: 185px;
+      transform: scaleX(-1) rotate(6deg);
+    }
+
+    /* Wadah Utama Penuh / Luas */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: rgba(12, 35, 66, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(2, 12, 27, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      color: var(--primary-bright);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fish-badge-pill {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--accent-fish);
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .btn-reopen-splash {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary-bright);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reopen-splash:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    /* Layout Grid Luas */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .side-panel,
+    .card-panel {
+      background: rgba(10, 29, 55, 0.72);
+      border: 1px solid rgba(30, 73, 118, 0.75);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(2, 12, 27, 0.4);
+    }
+
+    /* Tab Kategori */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1 1 30%;
+      padding: 10px 8px;
+      border: 1.5px solid #25588a;
+      background: rgba(15, 44, 82, 0.85);
+      color: var(--muted);
+      font-weight: bold;
+      font-size: 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-color: var(--primary-bright);
+      color: #041326;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Progress Bar */
+    .progress-box {
+      background: rgba(12, 35, 66, 0.92);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #071930;
+      border: 1px solid #193d63;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #34d399);
+      transition: width 0.3s ease;
+    }
+
+    /* Kartu 3D Flip */
+    .card-scene {
+      width: 100%;
+      height: 295px;
+      perspective: 1000px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: linear-gradient(160deg, var(--card-bg) 0%, #091c36 100%);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(2, 12, 27, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border: 1.5px solid var(--border);
+      text-align: center;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, var(--card-back-bg) 0%, #0b2447 100%);
+      border-color: var(--primary);
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      padding: 4px 10px;
+      border-radius: 99px;
+      color: var(--primary-bright);
+    }
+
+    .status-tag {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .card-fish-corner {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .jp-text {
+      font-size: 72px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #f0f9ff;
+    }
+
+    .jp-text.vocab {
+      font-size: 42px;
+    }
+
+    .jp-text.bunkei {
+      font-size: 28px;
+      line-height: 1.4;
+    }
+
+    .romaji-text {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .meaning-text {
+      font-size: 17px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hint-text {
+      color: var(--muted);
+    }
+
+    /* Pilihan Mode Suara */
+    .voice-box {
+      background: rgba(12, 35, 66, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .voice-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .voice-select {
+      background: #071930;
+      color: var(--primary-bright);
+      border: 1px solid #25588a;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-fish-sound {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--accent-fish);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-fish-sound:hover {
+      background: rgba(34, 211, 238, 0.28);
+    }
+
+    /* Tombol Kontrol */
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button.ctrl {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-flip {
+      background: #173a63;
+      border-color: #2b639e;
+      color: #e0f2fe;
+    }
+
+    .btn-audio {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .btn-repeat {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--warning);
+      color: #fcd34d;
+    }
+
+    .btn-mastered {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    .btn-nav {
+      background: #0d284a;
+      border-color: #1e4976;
+      color: var(--muted);
+    }
+
+    .btn-nav:hover,
+    .btn-flip:hover,
+    .btn-audio:hover,
+    .btn-repeat:hover,
+    .btn-mastered:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-reset {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #1e4976;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    /* Akuarium Hidup Ikan Berenang */
+    .aquarium-box {
+      margin-top: 14px;
+      background: rgba(6, 20, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .aquarium-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-bright);
+    }
+
+    .aquarium-tank {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background:
+        radial-gradient(circle at 25% 20%, rgba(125, 211, 252, 0.22), transparent 45%),
+        linear-gradient(180deg, #0b335e 0%, #072242 62%, #04152b 100%);
+      box-shadow: inset 0 0 24px rgba(2, 12, 27, 0.7);
+    }
+
+    .aquarium-tank::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.35), rgba(8, 47, 73, 0.85));
+      pointer-events: none;
+    }
+
+    .aquarium-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+      pointer-events: none;
+    }
+
+    .swimming-fish {
+      position: absolute;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+      z-index: 4;
+      filter: drop-shadow(0 4px 8px rgba(2, 12, 27, 0.55));
+    }
+
+    .swimming-fish:hover {
+      filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.85));
+    }
+
+    .fish-speech-bubble {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(7, 25, 48, 0.96);
+      border: 1.5px solid var(--accent-fish);
+      color: #f0f9ff;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+      animation: popBubble 0.22s ease;
+    }
+
+    .fish-speech-bubble small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--accent-fish);
+    }
+
+    @keyframes popBubble {
+      from { opacity: 0; transform: translate(-50%, -85%) scale(0.9); }
+      to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+    }
+
+    .water-bubble {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(186, 230, 253, 0.75);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), rgba(56, 189, 248, 0.15));
+      pointer-events: none;
+      z-index: 3;
+      animation: bubbleRise linear forwards;
+    }
+
+    @keyframes bubbleRise {
+      0% {
+        opacity: 0.85;
+        transform: translateY(0) scale(0.75);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-135px) scale(1.15);
+      }
+    }
+
+    .fish-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mini-fish-pill {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 99px;
+      border: 1px solid #1e4976;
+      background: rgba(12, 35, 66, 0.65);
+      color: #648bb3;
+    }
+
+    .mini-fish-pill.unlocked {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(14, 54, 96, 0.85);
+      color: var(--primary-bright);
+      cursor: pointer;
+    }
+
+    /* Studio Latihan Shadowing */
+    .shadowing-box {
+      background: rgba(8, 25, 48, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .shadowing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shadowing-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-bright);
+    }
+
+    .shadowing-status {
+      font-size: 11.5px;
+      color: var(--accent-fish);
+      font-weight: 600;
+    }
+
+    .shadowing-desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .shadowing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-shadow {
+      flex: 1 1 30%;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1px solid #25588a;
+      background: #102d54;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-shadow:hover:not(:disabled) {
+      filter: brightness(1.14);
+    }
+
+    .btn-shadow:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-shadow.rec {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.6);
+      color: #fda4af;
+    }
+
+    .btn-shadow.rec.recording {
+      background: #e11d48;
+      border-color: #fda4af;
+      color: #ffffff;
+      animation: pulseRec 1.1s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .btn-shadow.compare {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.55);
+      color: var(--accent-fish);
+    }
+
+    .shadow-audio-player {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .shadow-audio-player.visible {
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-scene {
+        height: 260px;
+      }
+
+      .jp-text {
+        font-size: 62px;
+      }
+
+      .jp-text.vocab {
+        font-size: 36px;
+      }
+
+      .jp-text.bunkei {
+        font-size: 24px;
+      }
+    }
+
+    /* Modal Apresiasi Dapat 1 Ikan + Bahasa Jepang */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 10, 22, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, #0d2a4e 0%, #07182e 100%);
+      border: 2px solid var(--accent-fish);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      animation: swimIn 0.35s ease;
+    }
+
+    @keyframes swimIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reward-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .hero-fish {
+      animation: floatFish 2.4s ease-in-out infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes floatFish {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .fish-reward-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-fish);
+      margin-bottom: 8px;
+    }
+
+    .jp-greet {
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--primary-bright);
+      margin: 6px 0 4px;
+      line-height: 1.4;
+    }
+
+    .romaji-greet {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .id-greet {
+      font-size: 14px;
+      color: var(--text);
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal-primary {
+      background: linear-gradient(135deg, #0284c7, #22d3ee);
+      color: #041326;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: bold;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-modal-secondary {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary-bright);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Halaman Pembuka Logo Ikan -->
+  <div class="splash-screen" id="splash-screen">
+    <div class="splash-box">
+      <button class="fish-logo-btn" type="button" onclick="masukAplikasi()" aria-label="Logo Ikan Daito Class - Klik untuk masuk">
+        <svg width="104" height="68" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="136" cy="20" r="4" fill="#7dd3fc" opacity="0.85"/>
+          <circle cx="147" cy="11" r="2.5" fill="#22d3ee" opacity="0.75"/>
+          <path d="M118 45C102 20 66 12 32 31L6 14L17 45L6 76L32 59C66 78 102 70 118 45Z" fill="#38bdf8"/>
+          <path d="M62 24L50 9L76 21Z" fill="#7dd3fc"/>
+          <path d="M62 66L50 81L76 69Z" fill="#0284c7"/>
+          <path d="M118 45C132 38 145 40 155 45C145 50 132 52 118 45Z" fill="#22d3ee"/>
+          <circle cx="96" cy="39" r="5.5" fill="#061426"/>
+          <circle cx="97.5" cy="37.5" r="2" fill="#f0f9ff"/>
+          <path d="M58 25C65 36 65 54 58 65" stroke="#061426" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <h2 class="splash-title">DAITO CLASS</h2>
+      <p class="splash-sub">Ketuk logo ikan atau tombol di bawah untuk mulai belajar & mengoleksi ikan berenang</p>
+      <button class="btn-enter" type="button" onclick="masukAplikasi()">🐟 Masuk Belajar (入る)</button>
+    </div>
+  </div>
+
+  <!-- Ikan biru dekoratif latar belakang -->
+  <svg class="bg-fish fish-1" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M118 45C102 22 68 14 34 32L8 16L18 45L8 74L34 58C68 76 102 68 118 45Z" fill="#38bdf8"/>
+    <path d="M118 45C130 39 142 40 152 45C142 50 130 51 118 45Z" fill="#7dd3fc"/>
+    <circle cx="96" cy="39" r="4" fill="#061426"/>
+    <path d="M58 26C64 36 64 54 58 64" stroke="#061426" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="bg-fish fish-2" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M118 45C102 22 68 14 34 32L8 16L18 45L8 74L34 58C68 76 102 68 118 45Z" fill="#22d3ee"/>
+    <path d="M118 45C130 39 142 40 152 45C142 50 130 51 118 45Z" fill="#38bdf8"/>
+    <circle cx="96" cy="39" r="4" fill="#061426"/>
+    <path d="M58 26C64 36 64 54 58 64" stroke="#061426" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-row">
+          <svg width="34" height="24" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M118 45C102 22 68 14 34 32L8 16L18 45L8 74L34 58C68 76 102 68 118 45Z" fill="#38bdf8"/>
+            <path d="M118 45C132 39 144 40 154 45C144 50 132 51 118 45Z" fill="#7dd3fc"/>
+            <circle cx="96" cy="39" r="5" fill="#061426"/>
+            <circle cx="97" cy="38" r="1.8" fill="#e0f2fe"/>
+            <path d="M58 26C64 36 64 54 58 64" stroke="#061426" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h1>DAITO CLASS MATERI</h1>
+          <svg width="26" height="20" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M118 45C102 22 68 14 34 32L8 16L18 45L8 74L34 58C68 76 102 68 118 45Z" fill="#22d3ee"/>
+            <circle cx="96" cy="39" r="4.5" fill="#061426"/>
+          </svg>
+        </div>
+        <p>Klik kartu untuk membalik, latih shadowing, dan kumpulkan ikan berenang</p>
+      </div>
+      <div class="header-actions">
+        <span class="fish-badge-pill" id="header-fish-count">🐟 Ikan Berenang: 0 / 5</span>
+        <button class="btn-reopen-splash" type="button" onclick="bukaLayarAwal()">🐟 Layar Logo Ikan</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <div class="side-panel">
+        <!-- Pilihan Kategori -->
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-katakana" onclick="gantiKategori('katakana')">Katakana</button>
+          <button class="tab-btn" id="tab-kosakata" onclick="gantiKategori('kosakata')">Kosakata Dasar</button>
+          <button class="tab-btn" id="tab-hiragana" onclick="gantiKategori('hiragana')">Hiragana</button>
+          <button class="tab-btn" id="tab-kanji" onclick="gantiKategori('kanji')">Kanji N5</button>
+          <button class="tab-btn" id="tab-bunkei" onclick="gantiKategori('bunkei')">Bunkei N5</button>
+        </div>
+
+        <!-- Pelacak Progres -->
+        <div class="progress-box">
+          <div class="progress-stats">
+            <span id="card-counter">Kartu 1 / 46</span>
+            <span id="mastered-counter">Hafal: 0 (0%)</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Pilihan Mode Suara -->
+        <div class="voice-box">
+          <span class="voice-label">Mode Suara:</span>
+          <select class="voice-select" id="voice-mode">
+            <option value="fish">🐟 Suara Ikan</option>
+            <option value="jp">🇯🇵 Pelafalan Jepang</option>
+            <option value="both">🐟+🇯🇵 Ikan & Jepang</option>
+          </select>
+          <button class="btn-fish-sound" type="button" onclick="bunyiIkan()">🐟 Tes Suara Ikan</button>
+        </div>
+
+        <!-- Tombol Balik & Suara -->
+        <div class="action-row">
+          <button class="ctrl btn-flip" onclick="balikKartu()">🔄 Balik Kartu</button>
+          <button class="ctrl btn-audio" onclick="putarSuara()">🔊 Dengar Suara</button>
+        </div>
+
+        <!-- Tombol Pelacak Hafalan -->
+        <div class="action-row">
+          <button class="ctrl btn-repeat" onclick="tandaiKartu(false)">🔁 Ulangi</button>
+          <button class="ctrl btn-mastered" onclick="tandaiKartu(true)">✅ Sudah Hafal</button>
+        </div>
+
+        <!-- Navigasi Manual -->
+        <div class="action-row">
+          <button class="ctrl btn-nav" onclick="geserKartu(-1)">⬅ Sebelumnya</button>
+          <button class="ctrl btn-nav" onclick="geserKartu(1)">Berikutnya ➡</button>
+        </div>
+
+        <button class="btn-reset" onclick="resetProgres()">Reset Progres Kategori Ini</button>
+
+        <!-- Akuarium Hidup Ikan Berenang -->
+        <div class="aquarium-box">
+          <div class="aquarium-header">
+            <span>🐠 Akuarium Ikan Hidup (Klik ikannya!)</span>
+            <span id="collection-sub">0/5 Ikan</span>
+          </div>
+          <div class="aquarium-tank" id="aquarium-tank">
+            <div class="aquarium-empty" id="aquarium-empty">
+              Belum ada ikan yang berenang.<br />
+              Selesaikan <b>100%</b> kartu pada salah satu kategori untuk melepas 1 ikan ke sini!
+            </div>
+          </div>
+          <div class="fish-pills-row" id="fish-pills-row"></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <!-- Kartu Flashcard -->
+        <div class="card-scene" onclick="balikKartu()">
+          <div class="card" id="flashcard">
+            <!-- Sisi Depan -->
+            <div class="card-face card-front">
+              <span class="badge" id="front-badge">Katakana</span>
+              <span class="status-tag" id="front-status"></span>
+              <div class="jp-text" id="jp-display">ア</div>
+              <small class="hint-text">Ketuk untuk melihat pola & arti</small>
+              <svg class="card-fish-corner" width="44" height="26" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M118 45C102 22 68 14 34 32L8 16L18 45L8 74L34 58C68 76 102 68 118 45Z" fill="#38bdf8"/>
+                <circle cx="96" cy="39" r="4.5" fill="#091c36"/>
+              </svg>
+            </div>
+            <!-- Sisi Belakang -->
+            <div class="card-face card-back">
+              <span class="badge">Penjelasan & Arti</span>
+              <div class="romaji-text" id="romaji-display">a</div>
+              <div class="meaning-text" id="meaning-display">Huruf Katakana "A"</div>
+              <svg class="card-fish-corner" width="44" height="26" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M118 45C102 22 68 14 34 32L8 16L18 45L8 74L34 58C68 76 102 68 118 45Z" fill="#22d3ee"/>
+                <circle cx="96" cy="39" r="4.5" fill="#0b2447"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Latihan Shadowing -->
+        <div class="shadowing-box">
+          <div class="shadowing-header">
+            <span class="shadowing-title">🎙️ Latihan Shadowing (Tirukan Pelafalan)</span>
+            <span class="shadowing-status" id="shadow-status">Siap berlatih</span>
+          </div>
+          <p class="shadowing-desc">
+            Dengarkan contoh pelafalan bahasa Jepang, rekam suaramu menirukannya, lalu bandingkan intonasinya.
+          </p>
+          <div class="shadowing-controls">
+            <button class="btn-shadow" type="button" onclick="putarContohShadowing()">1. 🔊 Dengar Contoh</button>
+            <button class="btn-shadow rec" id="btn-record-shadow" type="button" onclick="toggleRekamShadowing()">2. 🎙️ Rekam Suaramu</button>
+            <button class="btn-shadow compare" id="btn-compare-shadow" type="button" onclick="bandingkanShadowing()" disabled>3. ⚖️ Bandingkan</button>
+          </div>
+          <audio class="shadow-audio-player" id="shadow-audio" controls></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Apresiasi Dapat 1 Ikan + Bahasa Jepang -->
+  <div class="modal-overlay" id="fish-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <span class="reward-tag">🎉 APRESIASI: DAPAT 1 IKAN BERENANG!</span>
+      <div class="hero-fish">
+        <svg id="modal-fish-svg" width="122" height="76" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="132" cy="24" r="4" fill="#7dd3fc" opacity="0.8"/>
+          <circle cx="143" cy="14" r="2.5" fill="#22d3ee" opacity="0.7"/>
+          <path d="M118 45C102 20 66 12 32 31L6 14L17 45L6 76L32 59C66 78 102 70 118 45Z" fill="#38bdf8"/>
+          <path d="M62 24L50 9L76 21Z" fill="#7dd3fc"/>
+          <path d="M62 66L50 81L76 69Z" fill="#0284c7"/>
+          <path d="M118 45C132 38 145 40 155 45C145 50 132 52 118 45Z" fill="#22d3ee"/>
+          <circle cx="96" cy="39" r="5.5" fill="#061426"/>
+          <circle cx="97.5" cy="37.5" r="2" fill="#f0f9ff"/>
+          <path d="M58 25C65 36 65 54 58 65" stroke="#061426" stroke-width="3" stroke-linecap="round"/>
+          <path d="M106 49C102 52 97 52 94 49" stroke="#061426" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="fish-reward-name" id="modal-fish-name">青魚 — Aozakana (Ikan Biru Laut)</div>
+      <h2 id="modal-title" style="margin: 0; font-size: 16px; color: var(--text);">Ucapan Selamat Ikan</h2>
+      <div class="jp-greet" id="modal-jp">おめでとうございます！全部覚えられましたね！</div>
+      <div class="romaji-greet" id="modal-romaji">Omedetou gozaimasu! Zenbu oboeraremashita ne!</div>
+      <p class="id-greet" id="modal-id">Selamat! 1 ikan baru dilepas ke akuarium karena semua kartu di kategori ini sudah hafal.</p>
+      <div class="modal-actions">
+        <button class="btn-modal-primary" type="button" onclick="putarUcapanIkan()">🐟🔊 Dengar Ucapan Ikan</button>
+        <button class="btn-modal-secondary" type="button" onclick="tutupModalIkan()">Lihat Ikan Berenang</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "daito_class_fish_app_v2";
+
+    const materi = {
+      katakana: [
+        { jp: "ア", romaji: "a", arti: "Huruf Katakana 'A'" },
+        { jp: "イ", romaji: "i", arti: "Huruf Katakana 'I'" },
+        { jp: "ウ", romaji: "u", arti: "Huruf Katakana 'U'" },
+        { jp: "エ", romaji: "e", arti: "Huruf Katakana 'E'" },
+        { jp: "オ", romaji: "o", arti: "Huruf Katakana 'O'" },
+        { jp: "カ", romaji: "ka", arti: "Huruf Katakana 'KA'" },
+        { jp: "キ", romaji: "ki", arti: "Huruf Katakana 'KI'" },
+        { jp: "ク", romaji: "ku", arti: "Huruf Katakana 'KU'" },
+        { jp: "ケ", romaji: "ke", arti: "Huruf Katakana 'KE'" },
+        { jp: "コ", romaji: "ko", arti: "Huruf Katakana 'KO'" },
+        { jp: "サ", romaji: "sa", arti: "Huruf Katakana 'SA'" },
+        { jp: "シ", romaji: "shi", arti: "Huruf Katakana 'SHI'" },
+        { jp: "ス", romaji: "su", arti: "Huruf Katakana 'SU'" },
+        { jp: "セ", romaji: "se", arti: "Huruf Katakana 'SE'" },
+        { jp: "ソ", romaji: "so", arti: "Huruf Katakana 'SO'" },
+        { jp: "タ", romaji: "ta", arti: "Huruf Katakana 'TA'" },
+        { jp: "チ", romaji: "chi", arti: "Huruf Katakana 'CHI'" },
+        { jp: "ツ", romaji: "tsu", arti: "Huruf Katakana 'TSU'" },
+        { jp: "テ", romaji: "te", arti: "Huruf Katakana 'TE'" },
+        { jp: "ト", romaji: "to", arti: "Huruf Katakana 'TO'" },
+        { jp: "ナ", romaji: "na", arti: "Huruf Katakana 'NA'" },
+        { jp: "ニ", romaji: "ni", arti: "Huruf Katakana 'NI'" },
+        { jp: "ヌ", romaji: "nu", arti: "Huruf Katakana 'NU'" },
+        { jp: "ネ", romaji: "ne", arti: "Huruf Katakana 'NE'" },
+        { jp: "ノ", romaji: "no", arti: "Huruf Katakana 'NO'" },
+        { jp: "ハ", romaji: "ha", arti: "Huruf Katakana 'HA'" },
+        { jp: "ヒ", romaji: "hi", arti: "Huruf Katakana 'HI'" },
+        { jp: "フ", romaji: "fu", arti: "Huruf Katakana 'FU'" },
+        { jp: "ヘ", romaji: "he", arti: "Huruf Katakana 'HE'" },
+        { jp: "ホ", romaji: "ho", arti: "Huruf Katakana 'HO'" },
+        { jp: "マ", romaji: "ma", arti: "Huruf Katakana 'MA'" },
+        { jp: "ミ", romaji: "mi", arti: "Huruf Katakana 'MI'" },
+        { jp: "ム", romaji: "mu", arti: "Huruf Katakana 'MU'" },
+        { jp: "メ", romaji: "me", arti: "Huruf Katakana 'ME'" },
+        { jp: "モ", romaji: "mo", arti: "Huruf Katakana 'MO'" },
+        { jp: "ヤ", romaji: "ya", arti: "Huruf Katakana 'YA'" },
+        { jp: "ユ", romaji: "yu", arti: "Huruf Katakana 'YU'" },
+        { jp: "ヨ", romaji: "yo", arti: "Huruf Katakana 'YO'" },
+        { jp: "ラ", romaji: "ra", arti: "Huruf Katakana 'RA'" },
+        { jp: "リ", romaji: "ri", arti: "Huruf Katakana 'RI'" },
+        { jp: "ル", romaji: "ru", arti: "Huruf Katakana 'RU'" },
+        { jp: "レ", romaji: "re", arti: "Huruf Katakana 'RE'" },
+        { jp: "ロ", romaji: "ro", arti: "Huruf Katakana 'RO'" },
+        { jp: "ワ", romaji: "wa", arti: "Huruf Katakana 'WA'" },
+        { jp: "ヲ", romaji: "wo", arti: "Huruf Katakana 'WO'" },
+        { jp: "ン", romaji: "n", arti: "Huruf Katakana 'N'" }
+      ],
+      kosakata: [
+        { jp: "おはよう", romaji: "Ohayou", arti: "Selamat pagi (kasual)" },
+        { jp: "こんにちは", romaji: "Konnichiwa", arti: "Halo / Selamat siang" },
+        { jp: "こんばんは", romaji: "Konbanwa", arti: "Selamat malam" },
+        { jp: "ありがとう", romaji: "Arigatou", arti: "Terima kasih" },
+        { jp: "すみません", romaji: "Sumimasen", arti: "Permisi / Maaf" },
+        { jp: "はい", romaji: "Hai", arti: "Ya" },
+        { jp: "いいえ", romaji: "Iie", arti: "Tidak" },
+        { jp: "みず", romaji: "Mizu", arti: "Air" },
+        { jp: "ごはん", romaji: "Gohan", arti: "Nasi / Makanan" },
+        { jp: "せんせい", romaji: "Sensei", arti: "Guru / Pengajar" },
+        { jp: "がくせい", romaji: "Gakusei", arti: "Pelajar / Mahasiswa" },
+        { jp: "おいしい", romaji: "Oishii", arti: "Enak" }
+      ],
+      hiragana: [
+        { jp: "あ", romaji: "a", arti: "Huruf Hiragana 'A'" },
+        { jp: "い", romaji: "i", arti: "Huruf Hiragana 'I'" },
+        { jp: "う", romaji: "u", arti: "Huruf Hiragana 'U'" },
+        { jp: "え", romaji: "e", arti: "Huruf Hiragana 'E'" },
+        { jp: "お", romaji: "o", arti: "Huruf Hiragana 'O'" },
+        { jp: "か", romaji: "ka", arti: "Huruf Hiragana 'KA'" },
+        { jp: "き", romaji: "ki", arti: "Huruf Hiragana 'KI'" },
+        { jp: "く", romaji: "ku", arti: "Huruf Hiragana 'KU'" },
+        { jp: "け", romaji: "ke", arti: "Huruf Hiragana 'KE'" },
+        { jp: "こ", romaji: "ko", arti: "Huruf Hiragana 'KO'" },
+        { jp: "さ", romaji: "sa", arti: "Huruf Hiragana 'SA'" },
+        { jp: "し", romaji: "shi", arti: "Huruf Hiragana 'SHI'" },
+        { jp: "す", romaji: "su", arti: "Huruf Hiragana 'SU'" },
+        { jp: "せ", romaji: "se", arti: "Huruf Hiragana 'SE'" },
+        { jp: "そ", romaji: "so", arti: "Huruf Hiragana 'SO'" },
+        { jp: "た", romaji: "ta", arti: "Huruf Hiragana 'TA'" },
+        { jp: "ち", romaji: "chi", arti: "Huruf Hiragana 'CHI'" },
+        { jp: "つ", romaji: "tsu", arti: "Huruf Hiragana 'TSU'" },
+        { jp: "て", romaji: "te", arti: "Huruf Hiragana 'TE'" },
+        { jp: "と", romaji: "to", arti: "Huruf Hiragana 'TO'" },
+        { jp: "な", romaji: "na", arti: "Huruf Hiragana 'NA'" },
+        { jp: "に", romaji: "ni", arti: "Huruf Hiragana 'NI'" },
+        { jp: "ぬ", romaji: "nu", arti: "Huruf Hiragana 'NU'" },
+        { jp: "ね", romaji: "ne", arti: "Huruf Hiragana 'NE'" },
+        { jp: "の", romaji: "no", arti: "Huruf Hiragana 'NO'" },
+        { jp: "は", romaji: "ha", arti: "Huruf Hiragana 'HA'" },
+        { jp: "ひ", romaji: "hi", arti: "Huruf Hiragana 'HI'" },
+        { jp: "ふ", romaji: "fu", arti: "Huruf Hiragana 'FU'" },
+        { jp: "へ", romaji: "he", arti: "Huruf Hiragana 'HE'" },
+        { jp: "ほ", romaji: "ho", arti: "Huruf Hiragana 'HO'" },
+        { jp: "ま", romaji: "ma", arti: "Huruf Hiragana 'MA'" },
+        { jp: "み", romaji: "mi", arti: "Huruf Hiragana 'MI'" },
+        { jp: "む", romaji: "mu", arti: "Huruf Hiragana 'MU'" },
+        { jp: "め", romaji: "me", arti: "Huruf Hiragana 'ME'" },
+        { jp: "も", romaji: "mo", arti: "Huruf Hiragana 'MO'" },
+        { jp: "や", romaji: "ya", arti: "Huruf Hiragana 'YA'" },
+        { jp: "ゆ", romaji: "yu", arti: "Huruf Hiragana 'YU'" },
+        { jp: "よ", romaji: "yo", arti: "Huruf Hiragana 'YO'" },
+        { jp: "ら", romaji: "ra", arti: "Huruf Hiragana 'RA'" },
+        { jp: "り", romaji: "ri", arti: "Huruf Hiragana 'RI'" },
+        { jp: "る", romaji: "ru", arti: "Huruf Hiragana 'RU'" },
+        { jp: "れ", romaji: "re", arti: "Huruf Hiragana 'RE'" },
+        { jp: "ろ", romaji: "ro", arti: "Huruf Hiragana 'RO'" },
+        { jp: "わ", romaji: "wa", arti: "Huruf Hiragana 'WA'" },
+        { jp: "を", romaji: "wo", arti: "Huruf Hiragana 'WO'" },
+        { jp: "ん", romaji: "n", arti: "Huruf Hiragana 'N'" }
+      ],
+      kanji: [
+        { jp: "一人", romaji: "ひとり (hitori)", arti: "Satu orang [Bab 1]" },
+        { jp: "日本人", romaji: "にほんじん (nihonjin)", arti: "Orang Jepang [Bab 1]" },
+        { jp: "日本語", romaji: "にほんご (nihongo)", arti: "Bahasa Jepang [Bab 1]" },
+        { jp: "今日", romaji: "きょう (kyou)", arti: "Hari ini [Bab 1]" },
+        { jp: "何時", romaji: "なんじ (nanji)", arti: "Jam berapa [Bab 1]" },
+        { jp: "大きい", romaji: "おおきい (ookii)", arti: "Besar [Bab 1]" },
+        { jp: "学生", romaji: "がくせい (gakusei)", arti: "Siswa / Mahasiswa [Bab 1]" },
+        { jp: "会社", romaji: "かいしゃ (kaisha)", arti: "Perusahaan [Bab 2]" },
+        { jp: "会議", romaji: "かいぎ (kaigi)", arti: "Rapat [Bab 2]" },
+        { jp: "先生", romaji: "せんせい (sensei)", arti: "Guru / Pengajar [Bab 2]" },
+        { jp: "行きます", romaji: "いきます (ikimasu)", arti: "Pergi [Bab 2]" },
+        { jp: "来ます", romaji: "きます (kimasu)", arti: "Datang [Bab 2]" },
+        { jp: "電車", romaji: "でんしゃ (densha)", arti: "Kereta listrik [Bab 2]" },
+        { jp: "時計", romaji: "とけい (tokei)", arti: "Jam tangan / Jam [Bab 3]" },
+        { jp: "時間", romaji: "じかん (jikan)", arti: "Waktu [Bab 3]" },
+        { jp: "分かります", romaji: "わかります (wakarimasu)", arti: "Mengerti [Bab 3]" },
+        { jp: "外国", romaji: "がいこく (gaikoku)", arti: "Luar negeri [Bab 4]" },
+        { jp: "月曜日", romaji: "げつようび (getsuyoubi)", arti: "Hari Senin [Bab 4]" },
+        { jp: "お金", romaji: "おかね (okane)", arti: "Uang (sopan) [Bab 4]" },
+        { jp: "書きます", romaji: "かきます (kakimasu)", arti: "Menulis [Bab 4]" },
+        { jp: "友達", romaji: "ともだち (tomodachi)", arti: "Teman [Bab 5]" },
+        { jp: "今", romaji: "いま (ima)", arti: "Sekarang [Bab 5]" },
+        { jp: "休みます", romaji: "やすみます (yasumimasu)", arti: "Libur / Beristirahat [Bab 5]" },
+        { jp: "帰ります", romaji: "かえります (kaerimasu)", arti: "Pulang [Bab 6]" },
+        { jp: "見ます", romaji: "みます (mimasu)", arti: "Melihat / Menonton [Bab 6]" },
+        { jp: "聞きます", romaji: "ききます (kikimasu)", arti: "Mendengar / Bertanya [Bab 6]" },
+        { jp: "食べます", romaji: "たべます (tabemasu)", arti: "Makan [Bab 6]" },
+        { jp: "飲みます", romaji: "のみます (nomimasu)", arti: "Minum [Bab 6]" },
+        { jp: "買います", romaji: "かいます (kaimasu)", arti: "Membeli [Bab 6]" },
+        { jp: "食べ物", romaji: "たべもの (tabemono)", arti: "Makanan [Bab 7]" },
+        { jp: "昼休み", romaji: "ひるやすみ (hiruyasumi)", arti: "Istirahat siang [Bab 7]" },
+        { jp: "安全", romaji: "あんぜん (anzen)", arti: "Aman / Keselamatan [Bab 8]" },
+        { jp: "高い", romaji: "たかい (takai)", arti: "Tinggi / Mahal [Bab 8]" },
+        { jp: "安い", romaji: "やすい (yasui)", arti: "Murah [Bab 8]" },
+        { jp: "小さい", romaji: "ちいさい (chiisai)", arti: "Kecil [Bab 8]" },
+        { jp: "上手", romaji: "じょうず (jouzu)", arti: "Pandai [Bab 9]" },
+        { jp: "下手", romaji: "へた (heta)", arti: "Tidak pandai [Bab 9]" },
+        { jp: "手紙", romaji: "てがみ (tegami)", arti: "Surat [Bab 10]" },
+        { jp: "早い", romaji: "はやい (hayai)", arti: "Cepat / Awal [Bab 10]" },
+        { jp: "家族", romaji: "かぞく (kazoku)", arti: "Keluarga [Bab 11]" },
+        { jp: "天気", romaji: "てんき (tenki)", arti: "Cuaca [Bab 12]" },
+        { jp: "元気", romaji: "げんき (genki)", arti: "Sehat / Semangat [Bab 12]" },
+        { jp: "入ります", romaji: "はいります (hairimasu)", arti: "Masuk [Bab 13]" },
+        { jp: "出ます", romaji: "でます (demasu)", arti: "Keluar [Bab 13]" },
+        { jp: "出発します", romaji: "しゅっぱつします (shuppatsu shimasu)", arti: "Berangkat [Bab 13]" },
+        { jp: "使います", romaji: "つかいます (tsukaimasu)", arti: "Menggunakan [Bab 15]" },
+        { jp: "作ります", romaji: "つくります (tsukurimasu)", arti: "Membuat [Bab 15]" },
+        { jp: "製品", romaji: "せいひん (seihin)", arti: "Produk [Bab 15]" },
+        { jp: "住みます", romaji: "すみます (sumimasu)", arti: "Tinggal [Bab 16]" },
+        { jp: "住所", romaji: "じゅうしょ (juusho)", arti: "Alamat [Bab 16]" },
+        { jp: "問題", romaji: "もんだい (mondai)", arti: "Soal / Masalah [Bab 17]" },
+        { jp: "質問", romaji: "しつもん (shitsumon)", arti: "Pertanyaan [Bab 17]" },
+        { jp: "心配", romaji: "しんぱい (shinpai)", arti: "Khawatir [Bab 17]" },
+        { jp: "料理", romaji: "りょうり (ryouri)", arti: "Masakan [Bab 18]" },
+        { jp: "新しい", romaji: "あたらしい (atarashii)", arti: "Baru [Bab 18]" },
+        { jp: "古い", romaji: "ふるい (furui)", arti: "Lama / Bekas [Bab 18]" },
+        { jp: "話します", romaji: "はなします (hanashimasu)", arti: "Berbicara [Bab 19]" },
+        { jp: "練習", romaji: "れんしゅう (renshuu)", arti: "Latihan [Bab 19]" },
+        { jp: "勉強します", romaji: "べんきょうします (benkyou shimasu)", arti: "Belajar [Bab 20]" },
+        { jp: "仕事", romaji: "しごと (shigoto)", arti: "Pekerjaan [Bab 21]" },
+        { jp: "注意します", romaji: "ちゅういします (chuui shimasu)", arti: "Berhati-hati / Memperingatkan [Bab 21]" },
+        { jp: "工事", romaji: "こうじ (kouji)", arti: "Pekerjaan pembangunan [Bab 21]" },
+        { jp: "事故", romaji: "じこ (jiko)", arti: "Kecelakaan [Bab 21]" },
+        { jp: "道具", romaji: "どうぐ (dougu)", arti: "Alat [Bab 23]" },
+        { jp: "安全第一", romaji: "あんぜんだいいち (anzen daiichi)", arti: "Utamakan keselamatan [Bab 8/23]" },
+        { jp: "経験", romaji: "けいけん (keiken)", arti: "Pengalaman [Bab 25]" },
+        { jp: "文法", romaji: "ぶんぽう (bunpou)", arti: "Tata bahasa [Bab 25]" }
+      ],
+      bunkei: [
+        { jp: "私はTinaです", romaji: "Pola: A wa B desu [Bab 1]", arti: "Nama saya Tina" },
+        { jp: "私は中国人じゃありません", romaji: "Pola: Negatif ~ja arimasen [Bab 1]", arti: "Saya bukan orang China" },
+        { jp: "私はUNSIKAの学生です", romaji: "Pola: Partikel Kepunyaan/Status ~no [Bab 1]", arti: "Saya siswa/mahasiswa UNSIKA" },
+        { jp: "あの人はだれですか", romaji: "Pola: Kata Tanya dare / donata [Bab 1]", arti: "Orang itu siapa?" },
+        { jp: "あの人もUNSIKAの学生です", romaji: "Pola: ~mo (juga) [Bab 1]", arti: "Orang itu juga siswa UNSIKA" },
+        { jp: "TINAさんは何歳ですか？21歳です", romaji: "Pola: Nan-sai desu ka [Bab 1]", arti: "Tina umur berapa? 21 tahun" },
+        { jp: "これは日本語の新聞です", romaji: "Pola: Kore / Sore / Are [Bab 2]", arti: "Ini koran bahasa Jepang" },
+        { jp: "それはTINAさんの車ですか？", romaji: "Pola: Kono / Sono / Ano + Kata Benda [Bab 2]", arti: "Itu mobil Tina?" },
+        { jp: "あれはだれの手帳ですか", romaji: "Pola: Kepemilikan ~no [Bab 2]", arti: "Itu buku agenda siapa?" },
+        { jp: "これはなんの雑誌ですか", romaji: "Pola: Nan no + Kata Benda [Bab 2]", arti: "Ini majalah apa?" },
+        { jp: "その手帳は私のです", romaji: "Pola: ~no (milik saya) [Bab 2]", arti: "Buku agenda itu (punya) saya" },
+        { jp: "ここは教室です", romaji: "Pola: Koko / Soko / Asoko [Bab 3]", arti: "Di sini ruang kelas" },
+        { jp: "教室はどこですか", romaji: "Pola: Doko / Dochira [Bab 3]", arti: "Ruang kelas di mana?" },
+        { jp: "教室は2階です", romaji: "Pola: Lokasi & Lantai [Bab 3]", arti: "Ruang kelas (di) lantai dua" },
+        { jp: "国は韓国です", romaji: "Pola: Asal Negara [Bab 3]", arti: "Negara(ku) Korea" },
+        { jp: "これはどこの車ですか", romaji: "Pola: Doko no + Kata Benda [Bab 3]", arti: "Ini mobil (buatan) mana?" },
+        { jp: "これはドイツの車です", romaji: "Pola: Asal/Buatan ~no [Bab 3]", arti: "Ini mobil Jerman" },
+        { jp: "このネクタイはせんごひゃくえんです", romaji: "Pola: Harga (~en) [Bab 3]", arti: "Dasi ini 1.500 yen" },
+        { jp: "今はよじじゅうごふんです", romaji: "Pola: Menyebutkan Waktu (~ji ~fun) [Bab 4]", arti: "Sekarang jam 04.15" },
+        { jp: "休みは何曜日ですか", romaji: "Pola: Nan-youbi desu ka [Bab 4]", arti: "Hari liburnya hari apa?" },
+        { jp: "休みは土曜日と日曜日です", romaji: "Pola: ~to (dan) [Bab 4]", arti: "Hari liburnya Sabtu dan Minggu" },
+        { jp: "仕事は何時から何時までですか", romaji: "Pola: ~kara ... ~made [Bab 4]", arti: "Kerjanya dari jam berapa sampai jam berapa?" },
+        { jp: "私は月曜日から金曜日まで勉強します", romaji: "Pola: Rentang Hari/Waktu ~kara ~made [Bab 4]", arti: "Saya belajar dari hari Senin sampai Jumat" },
+        { jp: "私は毎日働きます・働きません", romaji: "Pola: Bentuk ~masu / ~masen [Bab 4]", arti: "Saya bekerja tiap hari / tidak bekerja" },
+        { jp: "私は昨日働きました・働きませんでした", romaji: "Pola: Lampau ~mashita / ~masendeshita [Bab 4]", arti: "Saya kemarin bekerja / tidak bekerja" },
+        { jp: "私はスーパーへ行きます", romaji: "Pola: Tempat + e + Ikimasu/Kimasu/Kaerimasu [Bab 5]", arti: "Saya pergi ke supermarket" },
+        { jp: "あなたはどこへ帰りますか", romaji: "Pola: Doko e kaerimasu ka [Bab 5]", arti: "Kamu pulang ke mana?" },
+        { jp: "お父さんはなんで来ますか", romaji: "Pola: Alat Transportasi ~de [Bab 5]", arti: "Ayah datang dengan/menggunakan apa?" },
+        { jp: "あの人は自転車で来ます", romaji: "Pola: Kendaraan + de + Kimasu [Bab 5]", arti: "Orang itu datang menggunakan sepeda" },
+        { jp: "友達はお母さんと図書館へ行きます", romaji: "Pola: Bersama ~to [Bab 5]", arti: "Teman pergi ke perpustakaan bersama ibu" },
+        { jp: "私は一人で来ました", romaji: "Pola: Hitori de (sendirian) [Bab 5]", arti: "Saya datang sendirian" },
+        { jp: "大学の友達はいつ国へ帰りますか", romaji: "Pola: Waktu & Kapan (itsu) [Bab 5]", arti: "Teman kampus pulang ke negaranya kapan?" },
+        { jp: "私は果物と野菜を食べます", romaji: "Pola: Objek + o + Kata Kerja [Bab 6]", arti: "Saya makan buah dan sayur" },
+        { jp: "あなたはなにを書きますか", romaji: "Pola: Nani o kakimasu ka [Bab 6]", arti: "Kamu menulis apa?" },
+        { jp: "私は図書館で本を読みます", romaji: "Pola: Tempat Aktivitas + de [Bab 6]", arti: "Saya baca buku di perpustakaan" },
+        { jp: "あなたはどこで映画を見ますか", romaji: "Pola: Doko de mimasu ka [Bab 6]", arti: "Kamu menonton film di mana?" },
+        { jp: "いっしょに写真を撮りませんか", romaji: "Pola: Ajakan ~masen ka [Bab 6]", arti: "Maukah ambil foto bersama?" },
+        { jp: "郵便局で会いましょう", romaji: "Pola: Ajakan ~mashou [Bab 7]", arti: "Ketemu di kantor pos yuk" },
+        { jp: "私はナイフで肉を食べます", romaji: "Pola: Alat/Cara + de [Bab 7]", arti: "Saya makan daging menggunakan pisau" },
+        { jp: "ありがとうはインドネシア語でTERIMAKASIHです", romaji: "Pola: Bahasa ~go de [Bab 7]", arti: "'Arigato' bahasa Indonesianya 'Terima kasih'" },
+        { jp: "私はさとうさんにおみやげをあげます", romaji: "Pola: Memberi ~ni agemasu [Bab 7]", arti: "Saya memberi oleh-oleh ke Sato" },
+        { jp: "私はさとうさんにおみやげをもらいました", romaji: "Pola: Menerima ~ni moraimashita [Bab 7]", arti: "Saya mendapat oleh-oleh dari Sato" },
+        { jp: "もうにもつを送りましたか", romaji: "Pola: Mou ~mashita ka [Bab 7]", arti: "Sudahkah mengirim barang? (Ya, sudah / Belum)" },
+        { jp: "この町はどうですか", romaji: "Pola: Dou desu ka (Bagaimana) [Bab 8]", arti: "Kota ini bagaimana?" },
+        { jp: "あのところは便利です", romaji: "Pola: Na-keiyoushi (Benri) [Bab 8]", arti: "Tempat itu strategis/praktis" },
+        { jp: "あの牛乳はつめたくないです", romaji: "Pola: Negatif I-keiyoushi [Bab 8]", arti: "Susu itu tidak dingin" },
+        { jp: "カラワンはにぎやかなまちです", romaji: "Pola: Na-keiyoushi + Kata Benda [Bab 8]", arti: "Karawang kota yang ramai" },
+        { jp: "これはむずかしい問題です", romaji: "Pola: I-keiyoushi + Kata Benda [Bab 8]", arti: "Ini soal yang susah" },
+        { jp: "あなたはなにが好きですか", romaji: "Pola: ~ga suki desu [Bab 9]", arti: "Kamu suka apa?" },
+        { jp: "私は音楽が好きじゃありません", romaji: "Pola: Negatif ~ga suki ja arimasen [Bab 9]", arti: "Saya tidak suka musik" },
+        { jp: "お父さんは料理が上手です", romaji: "Pola: ~ga jouzu desu [Bab 9]", arti: "Ayah sangat mahir masak" },
+        { jp: "ひらがながよくわかります", romaji: "Pola: ~ga wakarimasu [Bab 9]", arti: "Sangat mengerti hiragana" },
+        { jp: "いそがしいですから、テレビを見ません", romaji: "Pola: Alasan ~kara [Bab 9]", arti: "Karena sibuk, tidak menonton TV" },
+        { jp: "あそこになにがありますか", romaji: "Pola: Benda mati ~ga arimasu [Bab 10]", arti: "Di sana ada apa?" },
+        { jp: "会議室にだれがいますか", romaji: "Pola: Makhluk hidup ~ga imasu [Bab 10]", arti: "Di ruang rapat ada siapa?" },
+        { jp: "食堂の前にダイトウの学生がいます", romaji: "Pola: Posisi ~no mae ni [Bab 10]", arti: "Di depan kantin ada siswa Daito" },
+        { jp: "トイレは図書館のとなりにあります", romaji: "Pola: Posisi ~no tonari ni [Bab 10]", arti: "Toilet ada di samping perpustakaan" },
+        { jp: "子供はお母さんとお父さんのあいだにいます", romaji: "Pola: Posisi ~no aida ni [Bab 10]", arti: "Anak ada di antara ibu dan ayah" },
+        { jp: "みかんはいくつありますか", romaji: "Pola: Ikutsu arimasu ka [Bab 11]", arti: "Jeruknya ada berapa buah?" },
+        { jp: "切手をなんまい買いますか", romaji: "Pola: Satuan lembar ~mai [Bab 11]", arti: "Beli perangko berapa lembar?" },
+        { jp: "教室に学生が二人います", romaji: "Pola: Jumlah orang ~nin / futari [Bab 11]", arti: "Di kelas siswa ada 2 orang" },
+        { jp: "一週間に一回映画をみます", romaji: "Pola: Frekuensi ~ni ~kai [Bab 11]", arti: "Seminggu sekali menonton film" },
+        { jp: "家から空港まで2時間かかります", romaji: "Pola: Durasi waktu ~jikan kakarimasu [Bab 11]", arti: "Dari rumah sampai bandara memakan waktu 2 jam" },
+        { jp: "昨日はすずしかったです", romaji: "Pola: Lampau I-keiyoushi ~katta desu [Bab 12]", arti: "Kemarin sejuk" },
+        { jp: "昨日の映画はどうでしたか", romaji: "Pola: Lampau Dou deshita ka [Bab 12]", arti: "Bagaimana film kemarin?" },
+        { jp: "東京はおおさかより大きいです", romaji: "Pola: Perbandingan ~yori [Bab 12]", arti: "Tokyo lebih besar daripada Osaka" },
+        { jp: "Baksoのほうがおいしいです", romaji: "Pola: Pilihan ~no hou ga [Bab 12]", arti: "Bakso lebih enak" },
+        { jp: "Rendangがいちばんおいしいです", romaji: "Pola: Paling (ichiban) [Bab 12]", arti: "Rendang yang paling enak" },
+        { jp: "あなたはなにがほしいですか", romaji: "Pola: ~ga hoshii desu [Bab 13]", arti: "Kamu mau apa?" },
+        { jp: "日本で働きたいです", romaji: "Pola: Keinginan kata kerja ~tai desu [Bab 13]", arti: "Mau bekerja di Jepang" },
+        { jp: "日本へすしを食べにいきます", romaji: "Pola: Tujuan ~ni ikimasu [Bab 13]", arti: "Pergi ke Jepang untuk makan sushi" },
+        { jp: "日本へなにをしに行きますか", romaji: "Pola: Menanyakan tujuan ~ni ikimasu ka [Bab 13]", arti: "Pergi ke Jepang untuk melakukan apa?" },
+        { jp: "待ってください・取ってください", romaji: "Pola: Permintaan ~te kudasai [Bab 14/15]", arti: "Tolong tunggu / Tolong ambil" },
+        { jp: "手伝いましょうか", romaji: "Pola: Menawarkan bantuan ~mashou ka [Bab 15]", arti: "Maukah saya bantu?" },
+        { jp: "何をしていますか", romaji: "Pola: Sedang berlangsung ~te imasu [Bab 15]", arti: "Sedang melakukan apa?" },
+        { jp: "使ってもいいですか", romaji: "Pola: Izin ~te mo ii desu ka [Bab 15]", arti: "Bolehkah memakai?" },
+        { jp: "取ってはいけません", romaji: "Pola: Larangan ~te wa ikemasen [Bab 15]", arti: "Tidak boleh ambil" },
+        { jp: "カラワンに住んでいます", romaji: "Pola: Keadaan/Status ~te imasu [Bab 15]", arti: "Tinggal di Karawang" },
+        { jp: "大学へ行って、映画を見て、帰ります", romaji: "Pola: Rangkaian aksi ~te, ~te [Bab 16]", arti: "Pergi ke kampus, menonton film, lalu pulang" },
+        { jp: "帰ってから、食べます", romaji: "Pola: Setelah ~te kara [Bab 16]", arti: "Setelah pulang, makan" },
+        { jp: "カリナさんは頭がよくて、若いです", romaji: "Pola: Merangkai sifat ~kute / ~de [Bab 16]", arti: "Karina pintar dan muda" },
+        { jp: "行かないでください", romaji: "Pola: Larangan halus ~naide kudasai [Bab 17]", arti: "Jangan pergi" },
+        { jp: "食べなければなりません", romaji: "Pola: Keharusan ~nakereba narimasen [Bab 17]", arti: "Harus makan" },
+        { jp: "心配しなくてもいいです", romaji: "Pola: Tidak perlu ~nakutemo ii desu [Bab 17]", arti: "Tidak usah khawatir" },
+        { jp: "日本語を話すことができます", romaji: "Pola: Kemampuan ~koto ga dekimasu [Bab 18]", arti: "Bisa berbicara bahasa Jepang" },
+        { jp: "私の趣味はすしを食べることです", romaji: "Pola: Membendakan kata kerja ~koto [Bab 18]", arti: "Hobi saya makan sushi" },
+        { jp: "試験の前に、勉強します", romaji: "Pola: Sebelum ~mae ni [Bab 18]", arti: "Sebelum ujian, belajar" },
+        { jp: "行ったことがあります", romaji: "Pola: Pengalaman ~ta koto ga arimasu [Bab 19]", arti: "Pernah pergi" },
+        { jp: "勉強したり、食べたりします", romaji: "Pola: Contoh kegiatan ~tari ~tari shimasu [Bab 19]", arti: "Belajar, makan, dll." },
+        { jp: "元気になりました", romaji: "Pola: Perubahan ~ni/ku narimasu [Bab 19]", arti: "Menjadi sehat" },
+        { jp: "行く・行かない・行った・行かなかった", romaji: "Pola: Futsuukei (Bentuk Kasual) [Bab 20]", arti: "Pergi / Tidak pergi / (Lampau)" },
+        { jp: "行くと思います", romaji: "Pola: Pendapat ~to omoimasu [Bab 21]", arti: "Menurutku pergi / Saya pikir pergi" },
+        { jp: "先生にいないと言いました", romaji: "Pola: Mengatakan ~to iimashita [Bab 21]", arti: "Saya berkata ke sensei tidak ada" },
+        { jp: "おいしいでしょう", romaji: "Pola: Konfirmasi ~deshou [Bab 21]", arti: "Enak kan?" },
+        { jp: "これは日本で買ったぼうしです", romaji: "Pola: Klausa menerangkan benda [Bab 22]", arti: "Ini adalah topi yang dibeli di Jepang" },
+        { jp: "トノさんが食べているパンを買いたいです", romaji: "Pola: ~te iru + Kata Benda [Bab 22]", arti: "Mau beli roti yang sedang dimakan Tono" },
+        { jp: "食べる時間がありません", romaji: "Pola: ~ru + jikan/yakusoku [Bab 22]", arti: "Tidak ada waktu makan" },
+        { jp: "行くとき・行ったとき", romaji: "Pola: Saat ~toki [Bab 23]", arti: "Saat pergi / Saat sudah pergi" },
+        { jp: "ボタンを押すと、お金が出ます", romaji: "Pola: Jika/Kalau ~to [Bab 23/24]", arti: "Kalau menekan tombol, uang keluar" },
+        { jp: "弟に買ってあげます", romaji: "Pola: Melakukan untuk orang lain ~te agemasu [Bab 24]", arti: "Saya membelikan adik" },
+        { jp: "先生に買ってもらいます", romaji: "Pola: Dibuatkan/dibelikan orang lain ~te moraimasu [Bab 24]", arti: "Saya dibelikan sensei" },
+        { jp: "先生が買ってくれます", romaji: "Pola: Orang lain melakukan untuk saya ~te kuremasu [Bab 24]", arti: "Sensei membelikan (untuk saya)" },
+        { jp: "行ったら・食べたら・来たら・勉強したら", romaji: "Pola: Pengandaian ~tara [Bab 25]", arti: "Kalau pergi / makan / datang / belajar" },
+        { jp: "行っても・食べても・来ても・勉強しても", romaji: "Pola: Meskipun ~temo [Bab 25]", arti: "Meskipun pergi / makan / datang / belajar" }
+      ]
+    };
+
+    const hadiahIkan = {
+      katakana: {
+        nama: "青魚 — Aozakana (Ikan Biru Laut)",
+        pendek: "Aozakana",
+        kategoriLabel: "Katakana",
+        warna: "#38bdf8",
+        sirip: "#7dd3fc",
+        ukuran: 48,
+        kecepatan: 0.75,
+        sapaanJp: "がんばって！カタカナ完璧だね！",
+        sapaanArti: "Semangat! Katakana-mu sempurna!",
+        jp: "おめでとうございます！カタカナを全部覚えられましたね！",
+        romaji: "Omedetou gozaimasu! Katakana o zenbu oboeraremashita ne!",
+        id: "Selamat! 1 ikan berenang (Aozakana) dilepas ke akuarium karena seluruh Katakana sudah hafal!"
+      },
+      kosakata: {
+        nama: "黒潮鯛 — Kuroshio Tai (Tai Biru Arus)",
+        pendek: "Kuroshio Tai",
+        kategoriLabel: "Kosakata Dasar",
+        warna: "#22d3ee",
+        sirip: "#a5f3fc",
+        ukuran: 52,
+        kecepatan: 0.65,
+        sapaanJp: "すごいね！その調子だよ！",
+        sapaanArti: "Hebat ya! Pertahankan terus!",
+        jp: "すごいですね！基本の言葉を全部マスターしました！",
+        romaji: "Sugoi desu ne! Kihon no kotoba o zenbu masutaa shimashita!",
+        id: "Hebat! 1 ikan berenang (Kuroshio Tai) dilepas ke akuarium karena Kosakata Dasar sudah hafal!"
+      },
+      hiragana: {
+        nama: "海光魚 — Umikari-uo (Ikan Cahaya Samudra)",
+        pendek: "Umikari-uo",
+        kategoriLabel: "Hiragana",
+        warna: "#60a5fa",
+        sirip: "#bfdbfe",
+        ukuran: 46,
+        kecepatan: 0.85,
+        sapaanJp: "よくできました！ひらがな博士だね！",
+        sapaanArti: "Kerja bagus! Kamu ahli Hiragana!",
+        jp: "おめでとうございます！ひらがなを全部覚えられましたね！",
+        romaji: "Omedetou gozaimasu! Hiragana o zenbu oboeraremashita ne!",
+        id: "Selamat! 1 ikan berenang (Umikari-uo) dilepas ke akuarium karena seluruh Hiragana sudah hafal!"
+      },
+      kanji: {
+        nama: "深海鮪 — Shinkai Maguro (Maguro Laut Dalam)",
+        pendek: "Shinkai Maguro",
+        kategoriLabel: "Kanji N5",
+        warna: "#3b82f6",
+        sirip: "#93c5fd",
+        ukuran: 58,
+        kecepatan: 0.58,
+        sapaanJp: "おつかれさま！漢字もバッチリ！",
+        sapaanArti: "Terima kasih kerja kerasnya! Kanji-nya mantap!",
+        jp: "素晴らしい！N5の漢字を全部覚えられましたね！",
+        romaji: "Subarashii! N5 no kanji o zenbu oboeraremashita ne!",
+        id: "Luar biasa! 1 ikan berenang (Shinkai Maguro) dilepas ke akuarium karena Kanji N5 sudah hafal!"
+      },
+      bunkei: {
+        nama: "蒼鯨様 — Sougei-sama (Paus Biru Agung)",
+        pendek: "Sougei-sama",
+        kategoriLabel: "Bunkei N5",
+        warna: "#06b6d4",
+        sirip: "#67e8f9",
+        ukuran: 66,
+        kecepatan: 0.48,
+        sapaanJp: "おめでとう！日本へ行こう！",
+        sapaanArti: "Selamat! Ayo berangkat ke Jepang!",
+        jp: "よくできました！N5の文型を全部マスターしましたね！",
+        romaji: "Yoku dekimashita! N5 no bunkei o zenbu masutaa shimashita ne!",
+        id: "Kerja bagus! 1 Paus Biru Agung (Sougei-sama) dilepas ke akuarium karena Bunkei N5 sudah hafal!"
+      }
+    };
+
+    let kategoriAktif = "katakana";
+    let indeks = 0;
+
+    let progres = {
+      katakana: {},
+      kosakata: {},
+      hiragana: {},
+      kanji: {},
+      bunkei: {}
+    };
+
+    let ikanDidapat = {
+      katakana: false,
+      kosakata: false,
+      hiragana: false,
+      kanji: false,
+      bunkei: false
+    };
+
+    function simpanState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ progres, ikanDidapat }));
+      } catch (e) {}
+    }
+
+    function muatState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.progres) progres = Object.assign(progres, parsed.progres);
+        if (parsed.ikanDidapat) ikanDidapat = Object.assign(ikanDidapat, parsed.ikanDidapat);
+      } catch (e) {}
+    }
+
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function bunyiIkan() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const sekarang = ctx.currentTime;
+      const nadaGelembung = [
+        { mulai: 0.00, durasi: 0.14, fAwal: 210, fAkhir: 560, gain: 0.18 },
+        { mulai: 0.13, durasi: 0.16, fAwal: 290, fAkhir: 740, gain: 0.16 },
+        { mulai: 0.28, durasi: 0.12, fAwal: 420, fAkhir: 920, gain: 0.13 }
+      ];
+
+      nadaGelembung.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(n.fAwal, sekarang + n.mulai);
+        osc.frequency.exponentialRampToValueAtTime(n.fAkhir, sekarang + n.mulai + n.durasi);
+
+        gainNode.gain.setValueAtTime(0.001, sekarang + n.mulai);
+        gainNode.gain.linearRampToValueAtTime(n.gain, sekarang + n.mulai + 0.02);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, sekarang + n.mulai + n.durasi);
+
+        osc.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        osc.start(sekarang + n.mulai);
+        osc.stop(sekarang + n.mulai + n.durasi + 0.02);
+      });
+    }
+
+    function bicaraJepang(teks, onSelesai) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const ucapan = new SpeechSynthesisUtterance(teks);
+        ucapan.lang = "ja-JP";
+        ucapan.rate = 0.9;
+        if (typeof onSelesai === "function") {
+          ucapan.onend = onSelesai;
+          ucapan.onerror = onSelesai;
+        }
+        window.speechSynthesis.speak(ucapan);
+      } else {
+        alert("Maaf, browser Anda tidak mendukung fitur suara otomatis.");
+      }
+    }
+
+    function putarSuara() {
+      const mode = document.getElementById("voice-mode").value;
+      const teksJepang = materi[kategoriAktif][indeks].jp;
+
+      if (mode === "fish") {
+        bunyiIkan();
+      } else if (mode === "jp") {
+        bicaraJepang(teksJepang);
+      } else {
+        bunyiIkan();
+        setTimeout(() => bicaraJepang(teksJepang), 420);
+      }
+    }
+
+    function masukAplikasi() {
+      bunyiIkan();
+      document.getElementById("splash-screen").classList.add("hidden");
+    }
+
+    function bukaLayarAwal() {
+      document.getElementById("splash-screen").classList.remove("hidden");
+    }
+
+    function gantiKategori(kat) {
+      kategoriAktif = kat;
+      indeks = 0;
+
+      document.getElementById("tab-katakana").classList.toggle("active", kat === "katakana");
+      document.getElementById("tab-kosakata").classList.toggle("active", kat === "kosakata");
+      document.getElementById("tab-hiragana").classList.toggle("active", kat === "hiragana");
+      document.getElementById("tab-kanji").classList.toggle("active", kat === "kanji");
+      document.getElementById("tab-bunkei").classList.toggle("active", kat === "bunkei");
+
+      tampilkanKartu();
+    }
+
+    function tampilkanKartu() {
+      const daftar = materi[kategoriAktif];
+      const item = daftar[indeks];
+      const cardEl = document.getElementById("flashcard");
+
+      cardEl.classList.remove("is-flipped");
+
+      const jpDisplay = document.getElementById("jp-display");
+      jpDisplay.textContent = item.jp;
+
+      if (kategoriAktif === "bunkei") {
+        jpDisplay.className = "jp-text bunkei";
+      } else if (kategoriAktif === "kosakata" || kategoriAktif === "kanji") {
+        jpDisplay.className = "jp-text vocab";
+      } else {
+        jpDisplay.className = "jp-text";
+      }
+
+      let labelBadge = "Kosakata";
+      if (kategoriAktif === "katakana") labelBadge = "Katakana";
+      if (kategoriAktif === "hiragana") labelBadge = "Hiragana";
+      if (kategoriAktif === "kanji") labelBadge = "Kanji N5";
+      if (kategoriAktif === "bunkei") labelBadge = "Bunkei N5";
+      document.getElementById("front-badge").textContent = labelBadge;
+
+      document.getElementById("romaji-display").textContent = item.romaji;
+      document.getElementById("meaning-display").textContent = item.arti;
+
+      const statusKartu = progres[kategoriAktif][indeks];
+      const statusTag = document.getElementById("front-status");
+      if (statusKartu === true) {
+        statusTag.textContent = "✅ Sudah Hafal";
+        statusTag.style.color = "#34d399";
+      } else if (statusKartu === false) {
+        statusTag.textContent = "🔁 Perlu Diulang";
+        statusTag.style.color = "#fbbf24";
+      } else {
+        statusTag.textContent = "";
+      }
+
+      perbaruiProgres();
+    }
+
+    function balikKartu() {
+      document.getElementById("flashcard").classList.toggle("is-flipped");
+    }
+
+    function geserKartu(arah) {
+      const total = materi[kategoriAktif].length;
+      indeks = (indeks + arah + total) % total;
+      tampilkanKartu();
+    }
+
+    function tandaiKartu(sudahHafal) {
+      progres[kategoriAktif][indeks] = sudahHafal;
+      const lengkap = perbaruiProgres();
+
+      if (lengkap && !ikanDidapat[kategoriAktif]) {
+        ikanDidapat[kategoriAktif] = true;
+        simpanState();
+        bangunAkuariumIkan();
+        setTimeout(() => bukaModalIkan(), 280);
+      } else {
+        simpanState();
+        setTimeout(() => geserKartu(1), 300);
+      }
+    }
+
+    function perbaruiProgres() {
+      const daftar = materi[kategoriAktif];
+      const total = daftar.length;
+      const statusMap = progres[kategoriAktif];
+
+      let jumlahHafal = 0;
+      for (let key in statusMap) {
+        if (statusMap[key] === true) jumlahHafal++;
+      }
+
+      const persen = Math.round((jumlahHafal / total) * 100);
+      document.getElementById("card-counter").textContent = `Kartu ${indeks + 1} / ${total}`;
+      document.getElementById("mastered-counter").textContent = `Hafal: ${jumlahHafal} (${persen}%)`;
+      document.getElementById("progress-fill").style.width = `${persen}%`;
+
+      return total > 0 && jumlahHafal === total;
+    }
+
+    /* ==========================================
+       AKUARIUM HIDUP: IKAN BERENANG & GELEMBUNG
+       ========================================== */
+    let entitasIkan = [];
+    let animasiAkuariumId = null;
+
+    function buatGelembung(x, y, ukuran = 7) {
+      const tank = document.getElementById("aquarium-tank");
+      if (!tank) return;
+      const b = document.createElement("div");
+      b.className = "water-bubble";
+      b.style.left = `${x}px`;
+      b.style.top = `${y}px`;
+      b.style.width = `${ukuran}px`;
+      b.style.height = `${ukuran}px`;
+      b.style.animationDuration = `${1.4 + Math.random() * 1.1}s`;
+      tank.appendChild(b);
+      setTimeout(() => b.remove(), 2600);
+    }
+
+    function ikanBeriSapaan(katKey, ikanObj) {
+      const info = hadiahIkan[katKey];
+      const tank = document.getElementById("aquarium-tank");
+      if (!info || !tank) return;
+
+      bunyiIkan();
+      setTimeout(() => bicaraJepang(info.sapaanJp), 360);
+
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const mulutX = ikanObj.arah === 1 ? ikanObj.x + info.ukuran - 4 : ikanObj.x + 4;
+          buatGelembung(mulutX, ikanObj.y + 10, 5 + Math.random() * 6);
+        }, i * 110);
+      }
+
+      const lama = tank.querySelector(".fish-speech-bubble");
+      if (lama) lama.remove();
+
+      const balon = document.createElement("div");
+      balon.className = "fish-speech-bubble";
+      balon.innerHTML = `${info.sapaanJp}<small>${info.pendek} • ${info.sapaanArti}</small>`;
+
+      const posX = Math.min(Math.max(ikanObj.x + info.ukuran / 2, 95), tank.clientWidth - 95);
+      const posY = Math.max(ikanObj.y - 4, 42);
+      balon.style.left = `${posX}px`;
+      balon.style.top = `${posY}px`;
+      tank.appendChild(balon);
+
+      setTimeout(() => balon.remove(), 3400);
+    }
+
+    function bangunAkuariumIkan() {
+      const keys = Object.keys(hadiahIkan);
+      const aktifKeys = keys.filter((k) => ikanDidapat[k]);
+      const totalDidapat = aktifKeys.length;
+
+      document.getElementById("header-fish-count").textContent = `🐟 Ikan Berenang: ${totalDidapat} / ${keys.length}`;
+      document.getElementById("collection-sub").textContent = `${totalDidapat}/${keys.length} Ikan`;
+
+      const pillsRow = document.getElementById("fish-pills-row");
+      pillsRow.innerHTML = "";
+      keys.forEach((k) => {
+        const info = hadiahIkan[k];
+        const unlocked = Boolean(ikanDidapat[k]);
+        const pill = document.createElement("span");
+        pill.className = `mini-fish-pill${unlocked ? " unlocked" : ""}`;
+        pill.textContent = unlocked ? `🐟 ${info.pendek}` : `🔒 ${info.kategoriLabel}`;
+        if (unlocked) {
+          pill.title = "Klik untuk menyapa ikan";
+          pill.onclick = () => {
+            const target = entitasIkan.find((e) => e.key === k);
+            if (target) ikanBeriSapaan(k, target);
+          };
+        }
+        pillsRow.appendChild(pill);
+      });
+
+      const tank = document.getElementById("aquarium-tank");
+      const emptyMsg = document.getElementById("aquarium-empty");
+      tank.querySelectorAll(".swimming-fish").forEach((el) => el.remove());
+      entitasIkan = [];
+
+      if (totalDidapat === 0) {
+        emptyMsg.style.display = "flex";
+        return;
+      }
+
+      emptyMsg.style.display = "none";
+      const lebarTank = tank.clientWidth || 380;
+      const tinggiTank = tank.clientHeight || 175;
+
+      aktifKeys.forEach((k, idx) => {
+        const info = hadiahIkan[k];
+        const el = document.createElement("div");
+        el.className = "swimming-fish";
+        el.title = `${info.nama} — Klik untuk sapaan bahasa Jepang!`;
+        el.innerHTML = `
+          <svg width="${info.ukuran}" height="${Math.round(info.ukuran * 0.58)}" viewBox="0 0 160 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M118 45C102 20 66 12 32 31L6 14L17 45L6 76L32 59C66 78 102 70 118 45Z" fill="${info.warna}"/>
+            <path d="M62 24L50 9L76 21Z" fill="${info.sirip}"/>
+            <path d="M118 45C132 38 145 40 155 45C145 50 132 52 118 45Z" fill="${info.sirip}"/>
+            <circle cx="96" cy="39" r="5.5" fill="#061426"/>
+            <circle cx="97.5" cy="37.5" r="2" fill="#f0f9ff"/>
+          </svg>
+        `;
+
+        const arah = idx % 2 === 0 ? 1 : -1;
+        const x = 20 + ((idx * 65) % Math.max(lebarTank - info.ukuran - 30, 40));
+        const y = 26 + ((idx * 27) % Math.max(tinggiTank - 64, 40));
+
+        const obj = {
+          key: k,
+          el,
+          x,
+          y,
+          baseY: y,
+          arah,
+          fase: idx * 1.4,
+          kecepatan: info.kecepatan,
+          lebar: info.ukuran
+        };
+
+        el.onclick = () => ikanBeriSapaan(k, obj);
+        tank.appendChild(el);
+        entitasIkan.push(obj);
+      });
+
+      mulaiLoopAkuarium();
+    }
+
+    function mulaiLoopAkuarium() {
+      if (animasiAkuariumId) return;
+
+      function langkah() {
+        const tank = document.getElementById("aquarium-tank");
+        if (tank && entitasIkan.length > 0) {
+          const maxW = tank.clientWidth || 380;
+          const maxH = tank.clientHeight || 175;
+
+          entitasIkan.forEach((f) => {
+            f.x += f.kecepatan * f.arah;
+            f.fase += 0.045;
+
+            if (f.x <= 8) {
+              f.x = 8;
+              f.arah = 1;
+            } else if (f.x >= maxW - f.lebar - 8) {
+              f.x = maxW - f.lebar - 8;
+              f.arah = -1;
+            }
+
+            const yGelombang = Math.min(Math.max(f.baseY + Math.sin(f.fase) * 6, 18), maxH - 46);
+            f.y = yGelombang;
+
+            f.el.style.left = `${f.x}px`;
+            f.el.style.top = `${f.y}px`;
+            f.el.style.transform = `scaleX(${f.arah})`;
+
+            if (Math.random() < 0.014) {
+              const mulutX = f.arah === 1 ? f.x + f.lebar - 4 : f.x + 4;
+              buatGelembung(mulutX, f.y + 10, 4 + Math.random() * 4);
+            }
+          });
+        }
+        animasiAkuariumId = requestAnimationFrame(langkah);
+      }
+
+      animasiAkuariumId = requestAnimationFrame(langkah);
+    }
+
+    function bukaModalIkan() {
+      const hadiah = hadiahIkan[kategoriAktif];
+      document.getElementById("modal-fish-name").textContent = hadiah.nama;
+      document.getElementById("modal-jp").textContent = hadiah.jp;
+      document.getElementById("modal-romaji").textContent = hadiah.romaji;
+      document.getElementById("modal-id").textContent = hadiah.id;
+      document.getElementById("fish-modal").classList.add("show");
+      putarUcapanIkan();
+    }
+
+    function putarUcapanIkan() {
+      const hadiah = hadiahIkan[kategoriAktif];
+      bunyiIkan();
+      setTimeout(() => bicaraJepang(hadiah.jp), 420);
+    }
+
+    function tutupModalIkan() {
+      document.getElementById("fish-modal").classList.remove("show");
+      const target = entitasIkan.find((e) => e.key === kategoriAktif);
+      if (target) {
+        setTimeout(() => ikanBeriSapaan(kategoriAktif, target), 250);
+      }
+    }
+
+    function resetProgres() {
+      progres[kategoriAktif] = {};
+      ikanDidapat[kategoriAktif] = false;
+      indeks = 0;
+      simpanState();
+      bangunAkuariumIkan();
+      tampilkanKartu();
+    }
+
+    /* ==========================================
+       FITUR LATIHAN SHADOWING (REKAM & BANDINGKAN)
+       ========================================== */
+    let mediaRecorder = null;
+    let potonganAudio = [];
+    let urlRekaman = null;
+    let sedangMerekam = false;
+
+    function putarContohShadowing() {
+      const teksJepang = materi[kategoriAktif][indeks].jp;
+      document.getElementById("shadow-status").textContent = "Memutar contoh pelafalan...";
+      bicaraJepang(teksJepang, () => {
+        document.getElementById("shadow-status").textContent = "Giliranmu! Klik Rekam Suaramu";
+      });
+    }
+
+    async function toggleRekamShadowing() {
+      const btnRec = document.getElementById("btn-record-shadow");
+      const statusEl = document.getElementById("shadow-status");
+
+      if (sedangMerekam && mediaRecorder) {
+        mediaRecorder.stop();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = "Browser tidak mendukung akses mikrofon";
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        potonganAudio = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) {
+            potonganAudio.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          sedangMerekam = false;
+          btnRec.classList.remove("recording");
+          btnRec.textContent = "2. 🎙️ Rekam Ulang";
+          stream.getTracks().forEach((t) => t.stop());
+
+          if (urlRekaman) URL.revokeObjectURL(urlRekaman);
+          const blob = new Blob(potonganAudio, { type: "audio/webm" });
+          urlRekaman = URL.createObjectURL(blob);
+
+          const player = document.getElementById("shadow-audio");
+          player.src = urlRekaman;
+          player.classList.add("visible");
+
+          document.getElementById("btn-compare-shadow").disabled = false;
+          statusEl.textContent = "Rekaman siap! Klik Bandingkan";
+        };
+
+        mediaRecorder.start();
+        sedangMerekam = true;
+        btnRec.classList.add("recording");
+        btnRec.textContent = "⏹️ Stop Rekam";
+        statusEl.textContent = "Merekam suaramu... ucapkan sekarang!";
+      } catch (err) {
+        statusEl.textContent = "Izin mikrofon ditolak atau tidak tersedia";
+      }
+    }
+
+    function bandingkanShadowing() {
+      const player = document.getElementById("shadow-audio");
+      const statusEl = document.getElementById("shadow-status");
+      const teksJepang = materi[kategoriAktif][indeks].jp;
+
+      if (!urlRekaman) return;
+
+      statusEl.textContent = "1/2 Memutar contoh asli...";
+      bicaraJepang(teksJepang, () => {
+        setTimeout(() => {
+          statusEl.textContent = "2/2 Memutar rekaman suaramu...";
+          player.currentTime = 0;
+          player.play();
+          player.onended = () => {
+            statusEl.textContent = "Selesai dibandingkan! Coba ulangi bila perlu";
+          };
+        }, 350);
+      });
+    }
+
+    muatState();
+    tampilkanKartu();
+    bangunAkuariumIkan();
+  </script>
+</body>
+</html>
